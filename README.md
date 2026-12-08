@@ -117,7 +117,7 @@ cells at the border.
 
 - **Near-surface currents:** Velocities represent roughly the top 5 m of the
   water column. Depth-averaged model flows are scaled cell by cell using a
-  log-layer factor (1.04 to 1.25) fitted to 3D vertical profiles. In deep
+  log-layer factor (1.05 to 1.25) fitted to 3D vertical profiles. In deep
   stratified straits this overpredicts upper-layer speeds by around 10% (see
   [MODEL.md](MODEL.md)).
 - **Astronomical tides only:** Predictions exclude wind, atmospheric pressure,
@@ -131,11 +131,10 @@ cells at the border.
   `K1`, `O1`, `Q1`, `P1`) fitted to a 2025 run without 18.6-year lunar nodal
   adjustments, introducing an amplitude error of a few percent in other years.
 - **Accuracy:** Against gauges and CHS reference tables ([MODEL.md](MODEL.md)),
-  Strait of Georgia `M2` tide timing is within about 7 minutes,
-  diurnal amplitudes (`K1`, `O1`) run 10-15% low, and pass currents turn about
-  10 minutes early on average. Peak `M2` speeds at 8 of the 10 reference
-  passes are within 20% of published tables, with larger errors at Seymour
-  Narrows and Tillicum Bridge.
+  `M2` tide timing is within about 7 minutes, diurnal amplitudes (`K1`, `O1`)
+  run 3-8% low, and pass currents turn about 10 minutes early on average. On
+  an ordinary tide, peak speeds at 8 of the 10 reference passes are within
+  half a knot of published tables; Seymour Narrows runs about a third slow.
 
 **Do not use for navigation.** This is a research dataset with known errors
 and no warranty. Use official publications such as the Canadian Tide and
@@ -143,7 +142,7 @@ Current Tables or NOAA tide and current predictions.
 
 ## Version
 
-Current release: `2026-11-06`. Releases are tagged by export date as the model
+Current release: `2026-12-08`. Releases are tagged by export date as the model
 is updated. Run parameters and harmonic fit metadata are recorded in
 [MODEL.md](MODEL.md) and `weights/pyramid/manifest.json`.
 
