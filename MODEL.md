@@ -90,6 +90,33 @@ knot and a third at eight, a knot and a half slow at Sechelt, and four and
 a half knots slow at Seymour, the one pass whose shortfall grows markedly
 with the tide.
 
+## How far to trust it, place by place
+
+`weights/confidence.json` gives every place a class for the tide height and
+for the current, with the reason. The evidence is used in order of
+authority:
+
+1. **Measured.** Each gauge's or current meter's M2 verdict spreads through
+   water only, never across land, fading over 15 km for the 68 tide gauges,
+   6 km for the 26 current meters and 1.5 km for the ten pass stations. High
+   means amplitude within 7% and timing within 10 minutes for the tide, and
+   within 15% and 15 minutes for the current; medium allows twice that.
+2. **Agreement between versions** where nothing is measured. The tide is
+   compared with the previous release's three-dimensional run and the current
+   with a two-dimensional run of the same domain, each at the depth mean.
+   Agreement can make a tide high but a current only medium: the versions
+   share biases in the currents, so agreeing proves little.
+3. **Limits of the mesh**, whatever else is known. A current in a channel
+   fewer than four mesh elements wide is low, fewer than eight at most
+   medium; water that dries or is under 2 m deep is low for both; a current
+   within 15 km of an open boundary is at most medium; and where the tide is
+   measured wrong, the current is no better than the tide.
+
+Over the water, the tide is high at 96%, medium at 3% and low under 1%; the
+current is high at 3%, medium at 88% and low at 9%. Most currents sit at
+medium because nothing has measured them directly. The grid is about 370 m,
+so inside the narrow passes the class comes from the pass station there.
+
 ## Where it is wrong
 
 - **Seymour Narrows is slow**: 6.5 knots where the tables say 9 on an ordinary
