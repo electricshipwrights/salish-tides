@@ -111,6 +111,25 @@ Rings are closed implicitly. Their orientation is the fill rule: put every
 ring of a level in one path and fill it nonzero, and enclosed water comes
 out as holes. Coordinates are WGS 84 longitude and latitude.
 
+## The confidence mask: `weights/confidence.json`
+
+One JSON object. Two layers, tide and current, on one node-registered grid
+with row 0 at the south, every other node of the full-domain grid (about 370
+by 270 m).
+
+| key | meaning |
+|---|---|
+| `bbox` | `[west, south, east, north]`: the positions of the corner nodes, in degrees |
+| `nx`, `ny` | grid size in nodes |
+| `classes` | class codes: `0` no model, `1` low, `2` medium, `3` high |
+| `reasons` | reason codes and what each means |
+| `tideClassB64`, `tideReasonB64` | the tide layer: base64 of zlib of `uint8`, shape `(ny, nx)` |
+| `currentClassB64`, `currentReasonB64` | the current layer, likewise |
+| `evidence` | how many gauges and current meters set the measured classes, and which model versions were compared |
+
+Node `(row, col)` is at `west + col * (east - west) / (nx - 1)` and
+`south + row * (north - south) / (ny - 1)`.
+
 ## The tide pack: `weights/tide.pack`
 
 Tide heights only, on one grid: the full-domain elevation coefficients

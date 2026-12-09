@@ -39,7 +39,8 @@ height = model.tide(-123.254, 49.337, when)             # Point Atkinson, m from
 | `weights/flow.pack` | Currents only (Canadian waters), tiled in 32x32 blocks for fast random access | 24 MB |
 | `weights/tide.pack` | Tide heights only on a single ~730 m grid | 0.4 MB |
 | `weights/coast.pack` | OpenStreetMap land polygons simplified to four levels of detail | 7 MB |
-| `salish_tides.py` | Single-file Python reader (`Pyramid`, `FlowPack`, `TidePack`, `Coast`) | |
+| `weights/confidence.json` | How far to trust the tide height and the current at each place (high, medium or low), and why, on a ~370 m grid | 0.1 MB |
+| `salish_tides.py` | Single-file Python reader (`Pyramid`, `FlowPack`, `TidePack`, `Coast`, `Confidence`) | |
 | `examples/` | Example scripts for 12-hour currents, slack water, daily tide curves, and SVG charts | |
 | `check.py` | Verifies SHA-256 checksums and cross-checks the readers against each other | |
 | [FORMATS.md](FORMATS.md) | Binary and JSON format specifications for the weight and coastline files | |
@@ -93,6 +94,12 @@ yields `(lon, lat)` polygon arrays for drawing, and `coast.is_land(lon, lat)`
 tests whether a point falls on land. The coastline polygons are for map
 rendering and are finer than the model's wet/dry grid cells.
 
+`Confidence("weights/confidence.json").at(lon, lat)` returns how far to trust
+the model there, as `{"tide": (class, reason), "current": (class, reason)}`:
+for example `("low", "channel narrower than the mesh resolves")` for the
+current in Dodd Narrows. Classes are `high`, `medium`, `low` and `no model`;
+[MODEL.md](MODEL.md) explains how they are set.
+
 ## Coverage
 
 The domain runs from 126.40 W to 122.54 W and 48.13 N to 50.20 N, covering
@@ -117,7 +124,7 @@ cells at the border.
 
 - **Near-surface currents:** Velocities represent roughly the top 5 m of the
   water column. Depth-averaged model flows are scaled cell by cell using a
-  log-layer factor (1.04 to 1.25) fitted to 3D vertical profiles. In deep
+  log-layer factor (1.05 to 1.25) fitted to 3D vertical profiles. In deep
   stratified straits this overpredicts upper-layer speeds by around 10% (see
   [MODEL.md](MODEL.md)).
 - **Astronomical tides only:** Predictions exclude wind, atmospheric pressure,
@@ -131,11 +138,10 @@ cells at the border.
   `K1`, `O1`, `Q1`, `P1`) fitted to a 2025 run without 18.6-year lunar nodal
   adjustments, introducing an amplitude error of a few percent in other years.
 - **Accuracy:** Against gauges and CHS reference tables ([MODEL.md](MODEL.md)),
-  Strait of Georgia `M2` tide timing is within about 7 minutes,
-  diurnal amplitudes (`K1`, `O1`) run 10-15% low, and pass currents turn about
-  10 minutes early on average. Peak `M2` speeds at 8 of the 10 reference
-  passes are within 20% of published tables, with larger errors at Seymour
-  Narrows and Tillicum Bridge.
+  `M2` tide timing is within about 7 minutes, diurnal amplitudes (`K1`, `O1`)
+  run 3-8% low, and pass currents turn about 10 minutes early on average. On
+  an ordinary tide, peak speeds at 8 of the 10 reference passes are within
+  half a knot of published tables; Seymour Narrows runs about a third slow.
 
 **Do not use for navigation.** This is a research dataset with known errors
 and no warranty. Use official publications such as the Canadian Tide and
@@ -143,7 +149,7 @@ Current Tables or NOAA tide and current predictions.
 
 ## Version
 
-Current release: `2026-11-06`. Releases are tagged by export date as the model
+Current release: `2026-12-08`. Releases are tagged by export date as the model
 is updated. Run parameters and harmonic fit metadata are recorded in
 [MODEL.md](MODEL.md) and `weights/pyramid/manifest.json`.
 
@@ -157,7 +163,7 @@ required notices):
 - **Coastline** (`weights/coast.pack`): Open Database License 1.0 (ODbL),
   (c) OpenStreetMap contributors.
 - **Model weights** (`weights/pyramid/`, `weights/flow.pack`,
-  `weights/tide.pack`): Creative Commons Attribution-NonCommercial 4.0
+  `weights/tide.pack`, `weights/confidence.json`): Creative Commons Attribution-NonCommercial 4.0
   (CC BY-NC 4.0), due to non-commercial restrictions on the upstream
   bathymetry and boundary-tide data.
 

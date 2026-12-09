@@ -24,96 +24,97 @@
         0.037
       ],
       "nodeFactorRange": [
-        1.0381664037704468,
+        1.0493768453598022,
         1.2543870210647583
       ],
-      "nodeFactorMedian": 1.1185743808746338
+      "nodeFactorMedian": 1.1185592412948608,
+      "ramp": null
     }
   },
   "artifacts": [
     {
       "site": "full-domain",
       "file": "full-domain-flow.json",
-      "bytes": 24967681,
-      "sha256": "68d1e9efb74555c33e121a4af9a25f8bd6af50e77d12ad0e5edb363cefa99462"
+      "bytes": 25137244,
+      "sha256": "31a8658310fd5b9eea06a2e9832b3ff842538fc59acbc94c20bd4ee4fcdee2a1"
     },
     {
       "site": "active-region",
       "file": "active-region-flow.json",
-      "bytes": 6372780,
-      "sha256": "5a8662fe527d0ae8f3b39e07e39904d287305606bc4957c8b4c519af2ad37890"
+      "bytes": 6352223,
+      "sha256": "b8c2710f557ff2660c058c6328a2f2cdf1efc3a8bb832362b8df5d9ac4936602"
     },
     {
       "site": "sechelt-region",
       "file": "sechelt-region-flow.json",
-      "bytes": 1534190,
-      "sha256": "e9f400ff0eac3b7ac245b79d7eb19c3c9d2ea05e7f70837ba37c7dab20bf861d"
+      "bytes": 1542721,
+      "sha256": "14a5866021320dca1b50f7a70b42d5342da990f4cea93129337fe2cbd5ea31c5"
     },
     {
       "site": "active-pass",
       "file": "active-pass-flow.json",
-      "bytes": 2694794,
-      "sha256": "650e9ab39109fdc79aa0f1839e8dd08f51fd172377c194905779a562d2964c59"
+      "bytes": 2721285,
+      "sha256": "e766e725563a2e0d37d75c6c1f7a08b7bbd0bed8bb3c127ae0612c64f9463ac2"
     },
     {
       "site": "sechelt-rapids",
       "file": "sechelt-rapids-flow.json",
-      "bytes": 2107680,
-      "sha256": "207be7bb8d17299cb831bdf739a32a60f77ef6fa62b5d79fc2ede97d8f84a63f"
+      "bytes": 2114447,
+      "sha256": "864d297cd2e053e5e43fe6ccde21bd49767c2d6628fb4bbb97279750bdc327c0"
     },
     {
       "site": "calamity-point",
       "file": "calamity-point-flow.json",
-      "bytes": 1292864,
-      "sha256": "49a32869974bfee207e6bc97572be923418f09e0dd39c3ef01c6443b45c43480"
+      "bytes": 1210827,
+      "sha256": "96eabb0f8f59ae85bd39607dcf928c191bd7d9448b2c3eec090abb2ebc91943c"
     },
     {
       "site": "second-narrows",
       "file": "second-narrows-flow.json",
-      "bytes": 1113714,
-      "sha256": "659f43b1a3df27c7923fee3160989a8724de4d9b3d8c17a4b1ee88b2d8306ea7"
+      "bytes": 928594,
+      "sha256": "a11ad97916ea5dd64784346c6b37e6a32062521b885b993e65b1d48c016ccd0f"
     },
     {
       "site": "first-narrows",
       "file": "first-narrows-flow.json",
-      "bytes": 1378182,
-      "sha256": "ec26cf454c0eb853e1b07def916b28b874c35e71124705ceb2cab40a53c85884"
+      "bytes": 1239780,
+      "sha256": "6175ed134a6b8a21c948eaa5fcb65c18af39e136df524384b9f503bd86c1e6fd"
     },
     {
       "site": "tillicum-bridge",
       "file": "tillicum-bridge-flow.json",
-      "bytes": 362155,
-      "sha256": "50253e576f82d7a11cbc9f31b1a135d17e14f84a395faa4b4670e6d61053de4d"
+      "bytes": 344858,
+      "sha256": "23c36e6e9353b7b85e008e7ddab4737a001c3d4f7c0b6235ed38e1c6f39faae9"
     },
     {
       "site": "race-passage",
       "file": "race-passage-flow.json",
-      "bytes": 3040010,
-      "sha256": "d0a1075873c3337acfabf51824a764cf030d72856fc59165f671aa94a2b348ab"
+      "bytes": 3046686,
+      "sha256": "e18167a61bb8d40985465f10ecc795728211f9ba713a62c71023a57bf53323cd"
     },
     {
       "site": "porlier-pass",
       "file": "porlier-pass-flow.json",
-      "bytes": 2123292,
-      "sha256": "f978548669ee55cd4a351c63b6e73781fc1abdb9584aa3b271850e068f8d375f"
+      "bytes": 2106790,
+      "sha256": "8f0b280c1db7c3e1031cdb2a9a6106614a0b5106c18caaeb92f24c8f70c48338"
     },
     {
       "site": "gabriola-passage",
       "file": "gabriola-passage-flow.json",
-      "bytes": 1319426,
-      "sha256": "232a3f7a97695bca05b208607caed8f42d051d647ab85a879203e5d8ab6af08f"
+      "bytes": 1307628,
+      "sha256": "32d1ef6c6258b97f02dcfc0d6ccbbef41c0452f4b095ea023e1283fc692ad941"
     },
     {
       "site": "dodd-narrows",
       "file": "dodd-narrows-flow.json",
-      "bytes": 981679,
-      "sha256": "7b5d09ac93de28cd597a57b1aad8e371077283530d541ba46c24d5f8382ab6ac"
+      "bytes": 983920,
+      "sha256": "3413eea89996e4eec7bc04c6102a23413cf6612a64003b614793f6a32e1a5d21"
     },
     {
       "site": "seymour-narrows",
       "file": "seymour-narrows-flow.json",
-      "bytes": 2138041,
-      "sha256": "ef923a15e1a6f3cc0480f9c92be811639e1543be7d5b86f7dd26b51c1dd238df"
+      "bytes": 2165659,
+      "sha256": "eaadda414d3150d3a4563b6777c0f3c18ab3dca25a7b7d9ecf627d6461ede8e5"
     }
   ]
 }
