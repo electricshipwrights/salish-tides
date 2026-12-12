@@ -30,6 +30,9 @@ Three readers of the model, one per file format, all with the same two questions
 A fourth reader, `Coast("weights/coast.pack")`, holds the shoreline the model
 is drawn against: land polygons at four levels of detail, with `is_land`.
 
+A fifth, `Confidence("weights/confidence.json")`, says how far to trust the
+tide height and the current at a place - high, medium or low - and why.
+
 Depends on numpy and the standard library.
 """
 
@@ -45,7 +48,8 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["Pyramid", "FlowPack", "TidePack", "Coast", "Grid", "speed_and_bearing", "KNOTS_PER_M_S"]
+__all__ = ["Pyramid", "FlowPack", "TidePack", "Coast", "Confidence", "Grid", "speed_and_bearing",
+           "KNOTS_PER_M_S"]
 
 KNOTS_PER_M_S = 1.943844
 
@@ -318,6 +322,50 @@ class TidePack:
             return None
         factors = _factors(self.frequencies, self.epoch, _unix(when) - self.time_origin)
         return float(factors @ self.planes[:, best[1], best[2]] * 0.001)
+
+
+class Confidence:
+    """`confidence.json`: how far to trust the model at each place, and why.
+
+    Two layers on one grid of about 370 by 270 m, one for the tide height and
+    one for the current. Each cell holds a class - "high", "medium" or "low",
+    or "no model" on land and outside the model - and the reason that set it:
+    a measurement nearby, agreement or disagreement between two versions of
+    the model, or a limit of the mesh (a channel too narrow for it, water too
+    shallow, an open boundary close by). MODEL.md says how the classes are set.
+
+    `at(lon, lat)` returns {"tide": (class, reason), "current": (class, reason)}
+    for the nearest grid node, or None outside the grid.
+    """
+
+    def __init__(self, path):
+        doc = json.loads(Path(path).read_text())
+        if doc.get("schema") != "salish-tides-confidence-v1":
+            raise ValueError("not a salish-tides confidence file")
+        self.west, self.south, self.east, self.north = doc["bbox"]
+        self.nx, self.ny = doc["nx"], doc["ny"]
+        self.class_names = {int(k): v for k, v in doc["classes"].items()}
+        self.reason_names = {int(k): v for k, v in doc["reasons"].items()}
+
+        def layer(key):
+            raw = zlib.decompress(base64.b64decode(doc[key]))
+            return np.frombuffer(raw, dtype=np.uint8).reshape(self.ny, self.nx)
+
+        self.tide_class, self.tide_reason = layer("tideClassB64"), layer("tideReasonB64")
+        self.current_class, self.current_reason = layer("currentClassB64"), layer("currentReasonB64")
+
+    def at(self, lon, lat):
+        """{"tide": (class, reason), "current": (class, reason)} at the nearest node, or None."""
+        if not (self.west <= lon <= self.east and self.south <= lat <= self.north):
+            return None
+        col = round((lon - self.west) / (self.east - self.west) * (self.nx - 1))
+        row = round((lat - self.south) / (self.north - self.south) * (self.ny - 1))
+        return {
+            "tide": (self.class_names[int(self.tide_class[row, col])],
+                     self.reason_names[int(self.tide_reason[row, col])]),
+            "current": (self.class_names[int(self.current_class[row, col])],
+                        self.reason_names[int(self.current_reason[row, col])]),
+        }
 
 
 class Coast:

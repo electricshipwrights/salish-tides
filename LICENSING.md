@@ -7,7 +7,7 @@ as open as the data they were made from allows.
 |---|---|
 | The code: `salish_tides.py`, `check.py`, `examples/` | MIT, see `LICENSE` |
 | The coastline: `weights/coast.pack` | Open Database License 1.0 |
-| The model: `weights/pyramid/`, `weights/flow.pack`, `weights/tide.pack` | Creative Commons Attribution-NonCommercial 4.0, with the notices below |
+| The model: `weights/pyramid/`, `weights/flow.pack`, `weights/tide.pack`, `weights/confidence.json` | Creative Commons Attribution-NonCommercial 4.0, with the notices below |
 
 ## The code
 

@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from salish_tides import Coast, FlowPack, Pyramid, TidePack
+from salish_tides import Coast, Confidence, FlowPack, Pyramid, TidePack
 
 root = Path(__file__).resolve().parent / "weights"
 manifest = json.loads((root / "pyramid" / "manifest.json").read_text())
@@ -48,4 +48,10 @@ ok = (coast.level_count == 4 and coast.is_land(-123.10, 49.26) and coast.is_land
       and not coast.is_land(-123.5, 49.2) and not coast.is_land(-123.3128, 48.8604))
 bad += not ok
 print(("ok   " if ok else "BAD  ") + "coastline: Vancouver and Saltspring are land, the Strait and Active Pass are not")
+confidence = Confidence(root / "confidence.json")
+strait, land = confidence.at(-123.5, 49.2), confidence.at(-123.10, 49.26)
+ok = (strait["tide"][0] == "high" and strait["current"][0] in ("medium", "high")
+      and land["tide"][0] == "no model" and confidence.at(-130.0, 49.0) is None)
+bad += not ok
+print(("ok   " if ok else "BAD  ") + "confidence: the Strait's tide is high, Vancouver has no model, the open Pacific is off the grid")
 sys.exit(1 if bad else 0)
